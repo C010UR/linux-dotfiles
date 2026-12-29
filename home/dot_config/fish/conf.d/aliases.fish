@@ -1,6 +1,5 @@
 if status is-interactive
     alias ls='eza --icons --color --group-directories-first -l'
-    alias a='~/.local/bin/tmux-start'
 
     abbr lg lazygit
     abbr gd 'git diff'
@@ -27,7 +26,7 @@ if status is-interactive
     abbr rm trash
 
     abbr du dust
-    abbr df 'dust -d 1 -r'   # optional: quick home-level overview
+    abbr df duf
 
     abbr review tuicr
 end

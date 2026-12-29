@@ -1,8 +1,3 @@
-# HTOP Color Configuration Template
-# This template generates a custom htoprc configuration with themed colors
-# Colors are defined using terminal color codes (0-255) or RGB hex values
-
-# htoprc configuration with custom colors
 fields=0 48 17 18 38 39 40 2 46 47 49 1
 sort_key=46
 sort_direction=-1
@@ -36,60 +31,48 @@ update_process_names=0
 account_guest_in_cpu_meter=0
 color_scheme=6
 
-# Custom color definitions using template variables
-# Main interface colors
 color_background=#0e1416
 color_text=#dee3e5
 color_highlight=#82d3e2
 color_selected=#1b2122
 
-# CPU meter colors (gradient)
 color_cpu_low=#8af0f3
 color_cpu_med=#d0f9f3
 color_cpu_high=#8ab5ff
 
-# Memory meter colors
 color_mem_used=#61caeb
 color_mem_buffers=#9fecf6
 color_mem_cache=#75d5eb
 color_mem_available=#8af0f3
 
-# Process list colors
 color_process_normal=#dee3e5
 color_process_running=#8af0f3
 color_process_sleeping=#899295
 color_process_zombie=#8ab5ff
 color_process_stopped=#d0f9f3
 
-# Header and border colors
 color_header=#bfc8ca
 color_border=#899295
 color_separator=#3f484a
 
-# Function key colors
 color_function_key=#bcc5eb
 color_function_desc=#dee3e5
 
-# Tree view colors
 color_tree_line=#899295
 color_tree_collapsed=#82d3e2
 color_tree_expanded=#b1cbd1
 
-# Load average colors
 color_load_low=#8af0f3
 color_load_med=#d0f9f3
 color_load_high=#8ab5ff
 
-# Priority colors
 color_priority_high=#8ab5ff
 color_priority_normal=#dee3e5
 color_priority_low=#899295
 
-# Swap meter colors
 color_swap_used=#abbef0
 color_swap_cache=#a9daac
 
-# Temperature colors (if enabled)
 color_temp_cool=#8af0f3
 color_temp_warm=#d0f9f3
 color_temp_hot=#8ab5ff

@@ -1,6 +1,4 @@
 #!/bin/bash
-# Toggle pop-out for the focused window: float, size, centre, pin and raise.
-# The `pop` tag lets the Lua config re-centre it after a move between monitors.
 set -euo pipefail
 
 width=${1:-1300}

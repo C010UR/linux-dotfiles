@@ -1,7 +1,3 @@
--- Helpers shared by the window-management modules.
--- Kept deliberately small: state paths, quoting, notifications, and a one-shot
--- timer helper (Hyprland's Lua timers do not start on their own).
-
 local M = {}
 
 M.home = os.getenv("HOME")

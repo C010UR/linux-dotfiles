@@ -32,6 +32,7 @@ dotfiles. Nothing is written before you continue.
 ## What's inside
 
 - `home/` — chezmoi source for `$HOME`: Hyprland, Noctalia, fish, kitty, btop…
+- **Layer ownership:** Hyprland and its tools own keybindings, screenshots, audio settings, polkit prompts and graceful logout. Noctalia owns the bar, launcher, clipboard, notifications, lock/idle and wallpaper-driven theming. Kitty is the only terminal and its tabs replace tmux.
 - `system/` — the portable `/etc` files and units for the base system
 - `packages/` — explicit native, AUR and Flatpak apps, no dependency clutter
 - `devices/` — hardware-specific extras, applied only when the DMI matches

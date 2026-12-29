@@ -33,7 +33,6 @@ for a in "$@"; do
   esac
 done
 
-# ------------------------------------------------------------------- output
 if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
   R=$'\033[0m'; B=$'\033[1m'; DIM=$'\033[2m'
   CYAN=$'\033[1;36m'; GREEN=$'\033[1;32m'; YELLOW=$'\033[1;33m'
@@ -76,7 +75,6 @@ banner() {
   printf '  %schezmoi for dotfiles, one command for everything else%s\n\n' "$DIM" "$R"
 }
 
-# --------------------------------------------------------------- device DMI
 dmi_string() {
   printf '%s %s %s' \
     "$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null)" \
@@ -84,28 +82,23 @@ dmi_string() {
     "$(cat /sys/class/dmi/id/board_name 2>/dev/null)" | tr '[:upper:]' '[:lower:]'
 }
 
-# A profile matches when *every* glob line in its match file matches the
-# lowercased DMI string. No match file, no match.
 profile_matches() {
   local profile=$1 dmi pat seen=0
   dmi="$(dmi_string)"
   while IFS= read -r pat; do
     [[ -z "$pat" ]] && continue
     pat="${pat,,}"
-    # shellcheck disable=SC2053  # pattern is intentionally unquoted (it is a glob)
+    # shellcheck disable=SC2053
     [[ "$dmi" == $pat ]] || return 1
     seen=1
   done < <(pkgs "$profile/match")
   (( seen ))
 }
 
-# ------------------------------------------------------------- check system
 banner
 command -v pacman >/dev/null || { echo "not an Arch-based system" >&2; exit 1; }
 (( EUID == 0 )) && { echo "run as your user, not root" >&2; exit 1; }
 
-# Refuse to run in the live ISO: it would write to the ephemeral overlay and
-# touch the live /etc instead of the installed system.
 if [[ -d /run/archiso || -e /etc/archiso ]]; then
   cat >&2 <<'EOF'
 error: this looks like the live ISO (liveuser / archiso).
@@ -116,7 +109,6 @@ EOF
   exit 1
 fi
 
-# -------------------------------------------------------- match devices
 matched_profiles=()
 for profile in "$REPO"/devices/*/; do
   [[ -f "$profile/match" ]] || continue
@@ -124,7 +116,6 @@ for profile in "$REPO"/devices/*/; do
   profile_matches "$profile" && matched_profiles+=("$profile")
 done
 
-# ------------------------------------------------------------- components
 declare -A ON=(
   [system]=$(( 1 - SKIP_SYSTEM ))
   [flatpak]=$(( 1 - SKIP_FLATPAK ))
@@ -194,10 +185,7 @@ else
   say "Selected: base packages + dotfiles only"
 fi
 
-# ---------------------------------------------------------------- keyrings
-# A fresh ISO's keyring can be older than the repos, which shows up as
-# "signature ... is unknown trust" / "corrupted (PGP signature)" for
-# unrelated packages. Refresh before upgrading anything.
+# Refresh stale keyrings before upgrading.
 say "Refreshing pacman keyrings"
 keyrings=(archlinux-keyring)
 pacman -Si cachyos-keyring >/dev/null 2>&1 && keyrings+=(cachyos-keyring)
@@ -208,7 +196,6 @@ sudorun pacman-key --populate archlinux || warn "could not populate archlinux ke
 sudorun pacman-key --populate cachyos || warn "could not populate cachyos keys"
 sudorun pacman -Su --needed --noconfirm
 
-# ---------------------------------------------------------------- packages
 mapfile -t NATIVE < <(pkgs "$REPO/packages/native.txt")
 say "Installing native packages (pacman, ${#NATIVE[@]})"
 sudorun pacman -S --needed --noconfirm chezmoi
@@ -241,9 +228,6 @@ else
   dim "flatpaks skipped"
 fi
 
-# ------------------------------------------------------------------- nvim
-# The editor config is its own repo. Never manage it from chezmoi: it changes
-# far more often and has its own history.
 if (( ON[nvim] )); then
   nvim_repo_file="$REPO/components/nvim/repo"
   nvim_dir_file="$REPO/components/nvim/dir"
@@ -270,7 +254,6 @@ else
   dim "nvim skipped"
 fi
 
-# ------------------------------------------------------------ system files
 if (( ON[system] )); then
   say "System config (/etc) from system/"
   if (( ! DRY_RUN && ! ASSUME_YES )); then
@@ -295,7 +278,6 @@ else
   dim "system files skipped"
 fi
 
-# -------------------------------------------------------- device profiles
 if (( ON[device] )); then
   for profile in "${matched_profiles[@]}"; do
     name="$(basename "$profile")"
@@ -357,11 +339,9 @@ else
   dim "device profile skipped"
 fi
 
-# initramfs + bootloader only matter if those files changed
 if (( (ON[system] || ON[device]) && ! DRY_RUN )); then
   say "Rebuilding initramfs"
-  # Use the real binary: CachyOS's /usr/local/bin/mkinitcpio wrapper prompts on a
-  # tty to run limine-mkinitcpio, which hangs unattended. We run limine ourselves.
+  # Bypass CachyOS's wrapper, which prompts for limine-mkinitcpio on a tty.
   if [[ -x /usr/bin/mkinitcpio ]]; then
     sudorun /usr/bin/mkinitcpio -P || warn "mkinitcpio failed — check system/etc/mkinitcpio.conf"
   else
@@ -373,9 +353,8 @@ if (( (ON[system] || ON[device]) && ! DRY_RUN )); then
   fi
 fi
 
-# ------------------------------------------------------------------ dotfiles
 say "Applying dotfiles (chezmoi)"
-# Make plain `chezmoi` work afterwards, not just the --source invocation below.
+# Make plain `chezmoi` work afterwards.
 if (( ! DRY_RUN )) && [[ ! -f "$HOME/.config/chezmoi/chezmoi.toml" ]]; then
   install -d "$HOME/.config/chezmoi"
   printf 'sourceDir = "%s"\n\n[git]\n    autoCommit = false\n' "$REPO" \

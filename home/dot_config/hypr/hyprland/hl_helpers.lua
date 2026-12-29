@@ -1,12 +1,9 @@
--- Helpers shared by the rest of the config.
-
 local M = {}
 
 local function shell_quote(s)
   return "'" .. tostring(s):gsub("'", "'\\''") .. "'"
 end
 
--- Route notifications through the freedesktop notification server.
 function hl.notify(opts)
   opts = opts or {}
   local text = opts.text or opts.summary

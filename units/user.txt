@@ -1,4 +1,3 @@
-# systemd --user units enabled on the source machine.
 gnome-keyring-daemon.socket
 hypr-restore-state.service
 p11-kit-server.socket

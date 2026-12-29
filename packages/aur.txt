@@ -2,6 +2,8 @@
 app2unit
 aws-session-manager-plugin
 google-chrome
+hypriv
+hyprscreenshot
 mydumper
 osu-lazer
 puddletag

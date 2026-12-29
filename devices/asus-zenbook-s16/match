@@ -1,4 +1,3 @@
-# DMI globs, lowercased. Every line must match the combined
-# "$sys_vendor $product_name $board_name" string.
+# Lowercased DMI globs; every line must match.
 *asus*
 *um5606wa*

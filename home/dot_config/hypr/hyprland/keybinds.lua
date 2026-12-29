@@ -1,7 +1,5 @@
 local v = require("hyprland.vars")
 
--- ── Shell keybinds (Noctalia) ─────────────────────────────────────────────────
-
 hl.cbind("SUPER + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), {
   desc = "Toggle Launcher",
   category = "shell",
@@ -37,7 +35,6 @@ hl.cbind("SUPER + SHIFT + P", hl.dsp.exec_cmd("noctalia msg power-cycle"), {
   order = 10,
 })
 
--- Brightness
 hl.cbind("XF86MonBrightnessUp", v.brightness_up, {
   desc = "Brightness Up",
   category = "media",
@@ -59,7 +56,6 @@ hl.cbind("SUPER + SHIFT + B", v.toggle_autobrightness, {
   order = 30,
 })
 
--- Media controls
 hl.cbind("XF86AudioPlay", hl.dsp.exec_cmd("noctalia msg media toggle"), {
   desc = "Play / Pause",
   category = "media",
@@ -96,9 +92,6 @@ hl.cbind("XF86AudioStop", hl.dsp.exec_cmd("noctalia msg media stop"), {
   order = 60,
 })
 
--- ── Workspace navigation ──────────────────────────────────────────────────────
-
--- Go to workspace 1–10
 for i = 1, 9 do
   hl.cbind("SUPER + " .. i, function()
     v.ws_goto(i)
@@ -134,7 +127,6 @@ end, {
   order = 25,
 })
 
--- Go to workspace ±1
 hl.cbind("CTRL + SUPER + RIGHT", hl.dsp.focus({ workspace = "e-1" }), {
   desc = "Next Workspace",
   category = "workspace",
@@ -164,7 +156,6 @@ hl.cbind("SUPER + Page_Down", hl.dsp.focus({ workspace = "e+1" }), {
   order = 37,
 })
 
--- Toggle control center
 hl.cbind("SUPER + S", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"), {
   desc = "Toggle Control Center",
   category = "shell",
@@ -172,7 +163,6 @@ hl.cbind("SUPER + S", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"
   order = 20,
 })
 
--- Clicker
 hl.cbind("SUPER + F6", hl.dsp.exec_cmd("noctalia msg plugin c010ur/clicker:service all toggle"), {
   desc = "Toggle Clicker",
   category = "shell",
@@ -186,9 +176,6 @@ hl.cbind("SUPER + SHIFT + F6", hl.dsp.exec_cmd("noctalia msg panel-toggle c010ur
   order = 32,
 })
 
--- ── Move window to workspace ──────────────────────────────────────────────────
-
--- Move window to workspace 1–10
 for i = 1, 9 do
   hl.cbind("SUPER + ALT + " .. i, function()
     v.ws_move(i)
@@ -224,7 +211,6 @@ end, {
   order = 65,
 })
 
--- Move window to workspace ±1
 hl.cbind("SUPER + ALT + Page_Up", hl.dsp.window.move({ workspace = "e-1" }), {
   desc = "Move to Next Workspace",
   category = "workspace",
@@ -253,8 +239,6 @@ hl.cbind("SUPER + ALT + LEFT", hl.dsp.window.move({ workspace = "e-1" }), {
   repeating = true,
   order = 77,
 })
-
--- ── Window groups ─────────────────────────────────────────────────────────────
 
 hl.cbind("ALT + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher hold"), {
   desc = "Window Switcher",
@@ -301,7 +285,6 @@ hl.cbind("SUPER + SHIFT + COMMA", hl.dsp.group.lock(), {
   order = 70,
 })
 
--- Move active workspace to next/previous monitor
 hl.cbind("SUPER + ALT + COMMA", hl.dsp.workspace.move({ monitor = "-1" }), {
   desc = "Move Workspace Left",
   category = "window_group",
@@ -314,8 +297,6 @@ hl.cbind("SUPER + ALT + PERIOD", hl.dsp.workspace.move({ monitor = "+1" }), {
   icon = "swap_horiz",
   order = 90,
 })
-
--- ── Window focus & movement ───────────────────────────────────────────────────
 
 hl.cbind("SUPER + LEFT", hl.dsp.focus({ direction = "left" }), {
   desc = "Focus Left",
@@ -432,16 +413,12 @@ hl.cbind("SUPER + Q", hl.dsp.window.close(), {
   order = 180,
 })
 
--- ── Special workspace ─────────────────────────────────────────────────────────
-
 hl.cbind("SUPER + D", hl.dsp.workspace.toggle_special("communication"), {
   desc = "Toggle Communication",
   category = "special_workspace",
   icon = "forum",
   order = 60,
 })
-
--- ── App launchers ─────────────────────────────────────────────────────────────
 
 hl.cbind("SUPER + T", hl.dsp.exec_cmd("app2unit -t scope -- " .. v.terminal), {
   desc = "Open Terminal",
@@ -455,52 +432,38 @@ hl.cbind("SUPER + W", hl.dsp.exec_cmd("app2unit -t scope -- " .. v.browser), {
   icon = "web",
   order = 20,
 })
-hl.cbind("SUPER + ALT + E", hl.dsp.exec_cmd("app2unit -t scope -- nemo"), {
-  desc = "File Manager (Nemo)",
-  category = "app_launcher",
-  icon = "folder",
-  order = 50,
-})
 hl.cbind("CTRL + ALT + ESCAPE", hl.dsp.exec_cmd("app2unit -t scope -- qps"), {
   desc = "Process Manager",
   category = "app_launcher",
   icon = "monitor_heart",
   order = 60,
 })
-hl.cbind("CTRL + ALT + V", hl.dsp.exec_cmd("app2unit -t scope -- pavucontrol"), {
+hl.cbind("CTRL + ALT + V", hl.dsp.exec_cmd("app2unit -t scope -- hyprpwcenter"), {
   desc = "Audio Settings",
   category = "app_launcher",
   icon = "settings",
   order = 70,
 })
 
--- ── Screenshots ───────────────────────────────────────────────────────────────
+hl.cbind(
+  "Print",
+  hl.dsp.exec_cmd([[hyprscreenshot --monitor "$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')" --notify]]),
+  {
+    desc = "Screenshot (Focused Monitor)",
+    category = "screenshot_recording",
+    icon = "screenshot_monitor",
+    locked = true,
+    order = 10,
+  }
+)
 
-hl.cbind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"), {
-  desc = "Screenshot (Full)",
-  category = "screenshot_recording",
-  icon = "screenshot_monitor",
-  locked = true,
-  order = 10,
-})
-
-hl.cbind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"), {
+hl.cbind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprscreenshot --notify"), {
   desc = "Screenshot (Region)",
   category = "screenshot_recording",
   icon = "screenshot_region",
   locked = true,
   order = 20,
 })
-
-hl.cbind("SUPER + SHIFT + W", hl.dsp.exec_cmd("noctalia msg screenshot-window"), {
-  desc = "Screenshot (Window)",
-  category = "screenshot_recording",
-  icon = "screenshot_window",
-  locked = true,
-  order = 30,
-})
-
--- ── Volume ────────────────────────────────────────────────────────────────────
 
 hl.cbind("XF86AudioMicMute", hl.dsp.exec_cmd("noctalia msg mic-mute"), {
   desc = "Toggle Mic Mute",
@@ -540,8 +503,6 @@ hl.cbind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), {
   order = 100,
 })
 
--- ── Utility ───────────────────────────────────────────────────────────────────
-
 hl.cbind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"), {
   desc = "Colour Picker",
   category = "utility",
@@ -555,7 +516,7 @@ hl.cbind("XF86TouchpadToggle", v.toggle_touchpad, {
   locked = true,
   order = 20,
 })
--- For some fucking reason the touchpad toggle on Asus Zenbook S16 is actually a screen mirroring toggle. fn + f7 calls super + p
+-- On the Zenbook S16, FN+F7 sends SUPER+P.
 hl.cbind("SUPER + P", v.toggle_touchpad, {
   desc = "Toggle Touchpad",
   category = "utility",
@@ -563,25 +524,9 @@ hl.cbind("SUPER + P", v.toggle_touchpad, {
   order = 25,
 })
 
--- ── Sleep ─────────────────────────────────────────────────────────────────────
-
 hl.cbind("SUPER + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend-then-hibernate"), {
   desc = "Suspend",
   category = "utility",
   icon = "bedtime",
   order = 30,
 })
-
--- ── Clipboard ─────────────────────────────────────────────────────────────────
-
-hl.cbind(
-  "CTRL + SHIFT + ALT + P",
-  hl.dsp.exec_cmd([[sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"]]),
-  {
-    desc = "Paste (Alternate)",
-    category = "utility",
-    icon = "content_paste",
-    locked = true,
-    order = 70,
-  }
-)

@@ -1,6 +1,3 @@
-# TokyoNight
-
-# Syntax Highlighting Colors
 fish_color_normal c0caf5
 fish_color_command 7dcfff
 fish_color_keyword bb9af7
@@ -17,7 +14,6 @@ fish_color_operator 9ece6a
 fish_color_escape bb9af7
 fish_color_autosuggestion 565f89
 
-# Completion Pager Colors
 fish_pager_color_progress 565f89
 fish_pager_color_prefix 7dcfff
 fish_pager_color_completion c0caf5

@@ -1,9 +1,5 @@
 local v = require("hyprland.vars")
 
--- Palette roles used by the rest of the Hyprland config.
---
--- Noctalia's "hypr-scheme" template rewrites scheme/noctalia.conf whenever the
--- palette changes. The defaults below are only used before the first render.
 local M = {
   primary = "afcbd5",
   onPrimary = "00363f",

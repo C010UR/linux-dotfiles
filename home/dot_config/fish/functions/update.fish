@@ -2,7 +2,12 @@ function update
     set -l py_ver (pacman -Q python 2>/dev/null)
     set -l py_dir /usr/lib/python(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
 
-    yay -Syu --noconfirm --answerclean None --answerdiff None --answeredit None
+    command -v yay &> /dev/null; or begin
+        echo "update: yay is not installed" >&2
+        return 1
+    end
+
+    yay -Syu
 
     set -l to_rebuild
 
@@ -16,6 +21,6 @@ function update
     set to_rebuild (printf '%s\n' $to_rebuild | string match -rv '^\s*$' | sort -u)
 
     if test (count $to_rebuild) -gt 0
-        yay -S $to_rebuild --noconfirm --answerclean All --answerdiff None --answeredit None
+        yay -S --rebuild $to_rebuild
     end
 end

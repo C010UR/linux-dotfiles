@@ -1,6 +1,3 @@
-# Never managed by chezmoi. Patterns are relative to $HOME.
-# Runtime state, caches, vendored code, and anything machine-local or secret.
-
 # --- runtime / generated state ---
 .config/fish/fish_variables
 .config/fish/fish_variables.*
@@ -22,7 +19,6 @@
 .git-credentials
 .pulse-cookie
 .config/gh
-.config/atuin
 .config/dconf
 .config/Proton Mail
 .config/Mullvad VPN

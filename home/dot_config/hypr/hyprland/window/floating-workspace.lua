@@ -1,12 +1,3 @@
--- Per-workspace "floating" mode.
---
--- The default stays master: a workspace switched to floating has its tiled
--- windows floated, cascaded and centred, opens new windows floating, and
--- focuses on click rather than on hover. Switching back tiles exactly the
--- windows the mode floated, leaving windows that float on their own alone.
---
--- State is stored per workspace number in ~/.local/state/hypr/workspace-modes.
-
 local compat = require("hyprland.window.compat")
 
 local FLOATED_TAG = "mode-floated"
@@ -55,8 +46,6 @@ local function set_floating(window, floating)
   }))
 end
 
--- Floating workspaces need depth and full opacity: overlapping translucent
--- windows are hard to tell apart, so these windows opt out of transparency.
 local function ensure_setup()
   if floating_ready then
     return
@@ -71,9 +60,6 @@ local function ensure_setup()
   })
 end
 
--- Comfortable size, centred, each window stepped from the last so a workspace
--- floated all at once does not leave every window stacked exactly on top of
--- the one beneath it.
 local function place(window)
   local monitor = window.monitor
   if not monitor or not monitor.width or not monitor.height then
@@ -88,7 +74,6 @@ local function place(window)
     width, height = height, width
   end
 
-  -- 0.57 reports reserved as [left, top, right, bottom]; 0.56 used named keys.
   local reserved = monitor.reserved
   local left, top, right, bottom = 0, 0, 0, 0
   if type(reserved) == "table" then
@@ -128,8 +113,6 @@ local function arrange_for(workspace)
 
   local windows = hl.get_workspace_windows(tostring(workspace))
 
-  -- Back to master: give back only the floating the mode handed out. A window
-  -- that was already floating (a dialog, something popped out) is left alone.
   if not floating_workspace(workspace) then
     for _, window in ipairs(windows) do
       set_tag(window, WORKSPACE_TAG, false)
@@ -148,9 +131,6 @@ local function arrange_for(workspace)
 
   ensure_setup()
 
-  -- Claim every tiled window before floating any of them: floating one member
-  -- of a group floats the rest, and a single pass would then find those
-  -- already floating and strand them when the mode ends.
   local claiming = {}
 
   for _, window in ipairs(windows) do
@@ -228,8 +208,6 @@ local function update_input()
   hl.config({ input = { follow_mouse = active and 0 or follow_mouse } })
 end
 
--- Workspace of a window, searched only across floating workspaces. Used for
--- events whose window object may not carry its workspace.
 local function workspace_of(window)
   for id, mode in pairs(modes) do
     if mode == "floating" then
@@ -244,9 +222,6 @@ local function workspace_of(window)
   return nil
 end
 
--- A window opening on a floating workspace floats from the event, at the size
--- the mode gives it. Windows that float on their own account (dialogs, apps
--- with a float rule, something popped out) keep their own geometry.
 local function id_for_open(window)
   local workspace = window.workspace
   if workspace and workspace.id then
@@ -289,8 +264,6 @@ local function watch()
     end)
   end)
 
-  -- A window carried onto a floating workspace floats; one carried out gives
-  -- the floating back rather than staying floating over a tiling workspace.
   hl.on("window.move_to_workspace", function(_, workspace)
     compat.after(1, function()
       if workspace and workspace.id then
@@ -301,8 +274,6 @@ local function watch()
     end)
   end)
 
-  -- A fullscreen window is left as it is, so arrange it once it comes back
-  -- out: a tiled one leaving fullscreen on a floating workspace floats then.
   hl.on("window.fullscreen", function(window)
     compat.after(1, function()
       local id = workspace_of(window)
@@ -328,8 +299,6 @@ function M.set(workspace, mode)
 
   local key = tostring(workspace)
 
-  -- Floating keeps whatever tiled layout the workspace had, so nothing has to
-  -- be chosen for it on the way back out.
   if mode ~= "floating" then
     hl.workspace_rule({ workspace = key, layout = mode })
   end
@@ -392,8 +361,6 @@ hl.on("config.reloaded", function()
   apply_all()
 end)
 
--- `hyprctl dispatch 'function() o.floating.toggle(9) end'` runs the same thing
--- as the key, which keeps the action usable from scripts and menu entries.
 o = o or {}
 o.floating = M
 

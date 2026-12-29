@@ -1,6 +1,3 @@
-# Noctalia headings hand-written here; everything else is left at the
-# shell's defaults and managed from its Settings window.
-
 [bar.default]
 position = "left"
 thickness = 60
@@ -100,3 +97,21 @@ action = "lock"
 [idle.behavior.screen-off]
 timeout = 300
 action = "screen_off"
+
+[[shell.session.actions]]
+action = "lock"
+shortcut = "1"
+[[shell.session.actions]]
+action = "logout"
+command = "hyprshutdown"
+shortcut = "2"
+[[shell.session.actions]]
+action = "lock_and_suspend"
+shortcut = "3"
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "5"
+variant = "destructive"

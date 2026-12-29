@@ -1,13 +1,9 @@
--- Per-window utilities: transparency, gaps and square-aspect toggles, plus
--- re-centring of popped-out windows after a move.
-
 local compat = require("hyprland.window.compat")
 
 local M = {}
 local gaps_saved = nil
 local aspect_on = false
 
--- Tag-based so the opacity survives reloads and follows the window.
 hl.window_rule({
   name = "hypr-transparent",
   opacity = "0.97 0.94",
@@ -94,10 +90,6 @@ function M.toggle_aspect()
   })
 end
 
--- Hyprland moves a floating window to another monitor at the same offset from
--- its origin, so a popped-out window would land off-centre or off a smaller
--- screen. The move is still being committed when the event fires, so wait a
--- loop before centring.
 hl.on("window.move_to_workspace", function(window)
   if not window then
     return

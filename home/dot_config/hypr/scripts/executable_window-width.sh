@@ -1,6 +1,4 @@
 #!/bin/bash
-# Save or restore the focused window's width, keyed by window class and
-# workspace so the same app can have a different width per workspace.
 set -euo pipefail
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/window-widths"
@@ -68,7 +66,6 @@ restore_width() {
   current=$(window_width)
   (( current == width )) && return
 
-  # Probe a resize to learn which sign this layout grows in.
   direction=""
   for probe in 10 -10; do
     resize_width_by "$probe"

@@ -1,9 +1,3 @@
--- Dolphin scratchpad.
---
--- One Dolphin window lives on special:dolphin. SUPER + E reuses it instead of
--- starting another, and closing the window closes the special workspace
--- (misc.close_special_on_empty). Ark shares the workspace.
-
 local compat = require("hyprland.window.compat")
 
 local M = {}
@@ -15,8 +9,6 @@ local CLASS = "org.kde.dolphin"
 local LAUNCH_CMD = "app2unit -t scope -- dolphin"
 local LAUNCH_TIMEOUT = 8000
 
--- Rules full-match the title, so the pattern has to cover the whole string:
--- "Downloads — Dolphin", a bare "Dolphin", and paths used as titles.
 local MAIN_TITLE = "^(.* (—|–|-) Dolphin|Dolphin|/.*)$"
 local DIALOG_MAX_SIZE = "(monitor_w*0.75) (monitor_h*0.8)"
 
@@ -33,8 +25,6 @@ local function dialog_rule(name, title, size)
   })
 end
 
--- Everything Dolphin opens -- the file manager, dialogs, folders handed to it
--- from elsewhere -- belongs to the floating scratchpad.
 hl.window_rule({
   name = "dolphin-scratchpad",
   workspace = SPECIAL_NAME,
@@ -52,7 +42,6 @@ hl.window_rule({
   size = "(monitor_w*0.65) (monitor_h*0.7)",
 })
 
--- Unlisted dialogs keep their native size, capped so they still fit on screen.
 hl.window_rule({
   name = "dolphin-dialogs",
   match = { class = CLASS, title = "negative:" .. MAIN_TITLE },
@@ -61,8 +50,6 @@ hl.window_rule({
   max_size = DIALOG_MAX_SIZE,
   suppress_event = "maximize fullscreen",
 })
-
--- Input and confirmation dialogs
 
 dialog_rule("pattern-input", "^(Select|Unselect)$", "500 260")
 dialog_rule("rename-tab", "^Rename Tab$", "500 240")
@@ -80,29 +67,21 @@ dialog_rule(
   "680 480"
 )
 
--- File conflicts
-
 dialog_rule(
   "file-conflict",
   "^(File Already Exists|Folder Already Exists|Already Exists as Folder)$",
   "860 640"
 )
 
--- Properties, Open With and new files
-
 dialog_rule("properties", "^Properties for .*", "840 680")
 dialog_rule("open-with", "^(Open With|Choose Application|Choose Application for .*)$", "800 600")
 dialog_rule("new-file", "^(Create New .*|Create Symlink|Create link to URL)$", "660 480")
 dialog_rule("new-file-error", "^Sorry$", "540 320")
 
--- Settings and view properties
-
 dialog_rule("settings", "^Configure$", "1060 780")
 dialog_rule("shortcuts", "^Configure Keyboard Shortcuts$", "900 700")
 dialog_rule("view-display", "^View Display Style$", "740 600")
 dialog_rule("view-progress", "^Applying View Properties$", "500 240")
-
--- Bookmarks, places and service downloads
 
 dialog_rule("bookmarks", "^(Edit Bookmarks|Add Places Entry|Edit Places Entry)$", "760 580")
 dialog_rule(
@@ -110,8 +89,6 @@ dialog_rule(
   "^(Download New Services.*|Get Hot New Stuff.*|Download New .*)$",
   "900 700"
 )
-
--- Authentication, certificates and permissions
 
 dialog_rule(
   "auth",
@@ -125,8 +102,6 @@ dialog_rule(
   "740 560"
 )
 
--- Progress
-
 dialog_rule(
   "progress",
   "^(Progress Dialog|Copying.*|Moving.*|Deleting.*|Renaming.*|Creating directory.*"
@@ -134,8 +109,6 @@ dialog_rule(
   "740 360"
 )
 dialog_rule("system-config", "^Updating System Configuration$", "500 220")
-
--- File pickers
 
 dialog_rule(
   "file-picker",
@@ -163,7 +136,6 @@ local function reveal()
     return
   end
 
-  -- Focusing the special opens it when hidden and does nothing when visible.
   hl.dispatch(hl.dsp.focus({ workspace = SPECIAL_NAME }))
 end
 
@@ -175,7 +147,6 @@ local function launch()
   launching = true
   hl.dispatch(hl.dsp.exec_cmd(LAUNCH_CMD))
 
-  -- Don't leave the keybind stuck if Dolphin never maps.
   compat.after(LAUNCH_TIMEOUT, function()
     launching = false
   end)
@@ -194,8 +165,6 @@ function M.toggle()
     return
   end
 
-  -- A Dolphin window dragged to a normal workspace comes home the next time
-  -- the scratchpad is opened.
   for _, window in ipairs(windows) do
     if not on_special(window) then
       hl.dispatch(hl.dsp.window.move({
@@ -208,8 +177,6 @@ function M.toggle()
   hl.dispatch(hl.dsp.focus({ workspace = SPECIAL_NAME }))
 end
 
--- The rule moves Dolphin to the hidden special, so reveal it once it has
--- mapped. The second pass covers a slow first map.
 hl.on("window.open", function(window)
   if not window or window.class ~= CLASS then
     return

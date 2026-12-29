@@ -26,7 +26,6 @@ cachyos-rate-mirrors
 cachyos-settings
 chezmoi
 chwd
-cliphist
 cloc
 composer
 cpupower
@@ -65,7 +64,6 @@ freecad
 freerdp
 fsarchiver
 ghidra
-ghostty
 git
 git-credential-oauth
 git-delta
@@ -86,8 +84,10 @@ hwdetect
 hwinfo
 hyprland
 hyprpicker
+hyprpolkitagent
+hyprpwcenter
+hyprshutdown
 icoutils
-imv
 inetutils
 inotify-tools
 iptables
@@ -137,7 +137,6 @@ opentofu
 os-prober
 pacman-contrib
 paru
-pavucontrol
 perl
 php
 pipewire-pulse
@@ -157,7 +156,6 @@ pv
 python
 python-pip
 python-pipx
-qalculate-gtk
 qbittorrent
 qt6ct
 rbenv
@@ -188,8 +186,6 @@ syncthing
 sysfsutils
 telegram-desktop
 texinfo
-tmux
-tmuxp
 trash-cli
 tuicr
 udiskie

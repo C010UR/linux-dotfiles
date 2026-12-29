@@ -1,9 +1,3 @@
--- Window-management actions.
---
--- The binds in hyprland/keybinds.lua are untouched: every chord here is
--- currently unused, and each is registered through hl.cbind so it appears in
--- the F1 cheatsheet.
-
 local floating = require("hyprland.window.floating-workspace")
 local tools = require("hyprland.window.window-tools")
 local dolphin = require("hyprland.window.dolphin")

@@ -1,5 +1,3 @@
-# systemd units enabled on the source machine.
-# Applied with: systemctl enable <unit>
 ananicy-cpp.service
 avahi-daemon.service
 avahi-daemon.socket
