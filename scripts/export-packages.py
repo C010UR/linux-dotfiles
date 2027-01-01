@@ -37,7 +37,7 @@ KEEP = [
     "qemu-full", "docker-buildx", "teleport-connect", "nvm", "jdk*-openjdk",
     "bash-completion", "man-pages", "nano-syntax-highlighting",
     "appmenu-gtk-module", "nss-mdns", "bluez-hid2hci",
-    "qt6-m3shapes-git", "python-hidapi",
+    "qt6-m3shapes-git", "python-hidapi", "hyprpolkitagent",
 ]
 
 # Libraries/leftovers never pinned explicitly. Values are notes for excluded.txt.

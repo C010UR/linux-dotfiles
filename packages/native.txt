@@ -6,6 +6,8 @@ alsa-utils
 amdgpu_top
 android-tools
 ansible-core
+antigravity
+antigravity-cli
 archlinux-xdg-menu
 ark
 ast-grep
@@ -13,6 +15,7 @@ atuin
 aws-cli-v2
 bacon
 bind
+blender
 blueman
 bluez-utils
 btop
@@ -27,6 +30,7 @@ cachyos-settings
 chezmoi
 chwd
 cloc
+cmake
 composer
 cpupower
 cryptsetup
@@ -60,7 +64,6 @@ ffmpegthumbnailer
 filelight
 fish
 flatpak
-freecad
 freerdp
 fsarchiver
 ghidra
@@ -84,7 +87,6 @@ hwdetect
 hwinfo
 hyprland
 hyprpicker
-hyprpolkitagent
 hyprpwcenter
 hyprshutdown
 icoutils
@@ -214,6 +216,7 @@ xdg-user-dirs
 xfsprogs
 xl2tpd
 xorg-server
+xorg-server-xvfb
 xorg-xdpyinfo
 xorg-xinit
 xorg-xinput
@@ -253,6 +256,7 @@ gst-plugin-pipewire
 gst-plugin-va
 gst-plugins-bad
 gst-plugins-ugly
+hyprpolkitagent
 kdegraphics-thumbnailers
 lib32-mesa
 lib32-opencl-mesa

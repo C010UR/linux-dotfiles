@@ -1,4 +1,4 @@
 # Flatpaks
 com.github.tchx84.Flatseal
-com.orcaslicer.OrcaSlicer
+org.ladybird.Ladybird
 org.libreoffice.LibreOffice

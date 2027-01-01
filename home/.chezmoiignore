@@ -36,6 +36,8 @@
 .config/Proton Mail
 .config/Mullvad VPN
 .config/opencode/service.json
+.config/remmina/remmina.pref
+.config/syncthingtray.ini
 
 # --- vendored / downloaded, not config ---
 .config/opencode/node_modules
