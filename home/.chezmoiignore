@@ -5,7 +5,20 @@
 .config/systemd/user/*.wants
 .config/systemd/user/*.wants/**
 .config/hypr/scheme/current.conf
+.config/hypr/scheme/noctalia.conf
+.config/hypr/noctalia.lua
 .config/hypr/scripts/__pycache__/**
+.config/gtk-3.0/noctalia.css
+.config/gtk-4.0/noctalia.css
+.config/qt5ct/colors/noctalia.conf
+.config/qt6ct/colors/noctalia.conf
+.config/kdeglobals
+.config/QtProject.conf
+.config/kconf_updaterc
+.config/kactivitymanagerdrc
+.config/ktimezonedrc
+.config/trashrc
+.config/baloofileinformationrc
 .config/**/Cache/**
 .config/**/Code Cache/**
 .config/**/GPUCache/**

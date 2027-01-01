@@ -11,15 +11,15 @@ if status is-interactive
     fish_user_key_bindings
 end
 # pnpm
-set -gx PNPM_HOME "/home/colour/.local/share/pnpm"
+set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 if not string match -q -- $PNPM_HOME $PATH
   set -gx PATH "$PNPM_HOME" $PATH
 end
 # pnpm end
 
-fish_add_path /home/colour/.opencode/bin
+fish_add_path "$HOME/.opencode/bin"
 
 # flyctl
-set -gx FLYCTL_INSTALL "/home/colour/.fly"
+set -gx FLYCTL_INSTALL "$HOME/.fly"
 fish_add_path --global "$FLYCTL_INSTALL/bin"
 # flyctl end

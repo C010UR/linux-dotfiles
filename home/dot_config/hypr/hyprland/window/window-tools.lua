@@ -90,6 +90,35 @@ function M.toggle_aspect()
   })
 end
 
+function M.pop_window(width, height)
+  local window = active()
+  if not window then
+    return
+  end
+
+  local addr = compat.address(window)
+
+  if window.pinned then
+    hl.dispatch(hl.dsp.window.pin({ window = addr }))
+    hl.dispatch(hl.dsp.window.float({ window = addr, action = "off" }))
+    hl.dispatch(hl.dsp.window.tag({ window = addr, tag = "-pop" }))
+  else
+    if not window.floating then
+      hl.dispatch(hl.dsp.window.float({ window = addr, action = "on" }))
+    end
+    hl.dispatch(hl.dsp.window.resize({
+      window = addr,
+      x = width or 1300,
+      y = height or 900,
+      relative = false,
+    }))
+    hl.dispatch(hl.dsp.window.center({ window = addr }))
+    hl.dispatch(hl.dsp.window.pin({ window = addr }))
+    hl.dispatch(hl.dsp.window.alter_zorder({ window = addr, mode = "top" }))
+    hl.dispatch(hl.dsp.window.tag({ window = addr, tag = "+pop" }))
+  end
+end
+
 hl.on("window.move_to_workspace", function(window)
   if not window then
     return

@@ -4,7 +4,7 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
-. "$HOME/.turso/env"
+[[ -f "$HOME/.turso/env" ]] && . "$HOME/.turso/env"
 
-export FLYCTL_INSTALL="/home/colour/.fly"
+export FLYCTL_INSTALL="$HOME/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"

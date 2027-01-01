@@ -14,6 +14,16 @@ local DIALOG_MAX_SIZE = "(monitor_w*0.75) (monitor_h*0.8)"
 
 local launching = false
 
+local ALLOWED_CLASSES = {
+  [CLASS] = true,
+}
+
+function M.allow(class)
+  if class and class ~= "" then
+    ALLOWED_CLASSES[class] = true
+  end
+end
+
 local function dialog_rule(name, title, size)
   hl.window_rule({
     name = "dolphin-" .. name,
@@ -177,15 +187,47 @@ function M.toggle()
   hl.dispatch(hl.dsp.focus({ workspace = SPECIAL_NAME }))
 end
 
-hl.on("window.open", function(window)
-  if not window or window.class ~= CLASS then
+local function eject_to_normal(window)
+  if not on_special(window) then
     return
   end
 
-  launching = false
+  local target = hl.get_active_workspace()
+  if not target or not target.id or target.id < 1 then
+    return
+  end
 
-  compat.after(1, reveal)
-  compat.after(250, reveal)
+  local addr = compat.address(window)
+  hl.dispatch(hl.dsp.window.move({
+    workspace = tostring(target.id),
+    window = addr,
+  }))
+
+  if special_visible() then
+    hl.dispatch(hl.dsp.workspace.toggle_special(SPECIAL))
+  end
+
+  hl.dispatch(hl.dsp.focus({ window = addr }))
+end
+
+hl.on("window.open", function(window)
+  if not window then
+    return
+  end
+
+  if window.class == CLASS then
+    launching = false
+
+    compat.after(1, reveal)
+    compat.after(250, reveal)
+    return
+  end
+
+  if on_special(window) and not ALLOWED_CLASSES[window.class] then
+    compat.after(1, function()
+      eject_to_normal(window)
+    end)
+  end
 end)
 
 M.special = SPECIAL_NAME

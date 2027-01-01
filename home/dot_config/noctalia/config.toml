@@ -64,7 +64,7 @@ source = "wallpaper"
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["gtk3", "gtk4", "hyprland", "qt", "kcolorscheme"]
+builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme"]
 
 [theme.templates.user.hypr-scheme]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/hypr-scheme.conf"
@@ -78,7 +78,7 @@ post_hook = "hyprctl reload"
 index = 10
 
 [wallpaper]
-directory = "/home/colour/Pictures/Wallpapers"
+directory = "$HOME/Pictures/Wallpapers"
 
 [lockscreen]
 enabled = true

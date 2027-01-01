@@ -127,14 +127,14 @@ end, {
   order = 25,
 })
 
-hl.cbind("CTRL + SUPER + RIGHT", hl.dsp.focus({ workspace = "e-1" }), {
+hl.cbind("CTRL + SUPER + RIGHT", hl.dsp.focus({ workspace = "e+1" }), {
   desc = "Next Workspace",
   category = "workspace",
   icon = "chevron_right",
   repeating = true,
   order = 30,
 })
-hl.cbind("CTRL + SUPER + LEFT", hl.dsp.focus({ workspace = "e+1" }), {
+hl.cbind("CTRL + SUPER + LEFT", hl.dsp.focus({ workspace = "e-1" }), {
   desc = "Prev Workspace",
   category = "workspace",
   icon = "chevron_left",
@@ -142,16 +142,16 @@ hl.cbind("CTRL + SUPER + LEFT", hl.dsp.focus({ workspace = "e+1" }), {
   order = 35,
 })
 hl.cbind("SUPER + Page_Up", hl.dsp.focus({ workspace = "e-1" }), {
-  desc = "Next Workspace",
+  desc = "Prev Workspace",
   category = "workspace",
-  icon = "chevron_right",
+  icon = "chevron_left",
   repeating = true,
   order = 36,
 })
 hl.cbind("SUPER + Page_Down", hl.dsp.focus({ workspace = "e+1" }), {
-  desc = "Prev Workspace",
+  desc = "Next Workspace",
   category = "workspace",
-  icon = "chevron_left",
+  icon = "chevron_right",
   repeating = true,
   order = 37,
 })
@@ -212,16 +212,16 @@ end, {
 })
 
 hl.cbind("SUPER + ALT + Page_Up", hl.dsp.window.move({ workspace = "e-1" }), {
-  desc = "Move to Next Workspace",
+  desc = "Move to Prev Workspace",
   category = "workspace",
-  icon = "chevron_right",
+  icon = "chevron_left",
   repeating = true,
   order = 70,
 })
 hl.cbind("SUPER + ALT + Page_Down", hl.dsp.window.move({ workspace = "e+1" }), {
-  desc = "Move to Prev Workspace",
+  desc = "Move to Next Workspace",
   category = "workspace",
-  icon = "chevron_left",
+  icon = "chevron_right",
   repeating = true,
   order = 75,
 })

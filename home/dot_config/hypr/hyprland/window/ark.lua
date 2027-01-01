@@ -5,6 +5,7 @@ local M = {}
 
 local SPECIAL_NAME = dolphin.special
 local CLASS = "org.kde.ark"
+dolphin.allow(CLASS)
 local MAIN_TITLE = "^(.* (—|–|-) Ark|Ark)$"
 local DIALOG_MAX_SIZE = "(monitor_w*0.75) (monitor_h*0.8)"
 local CASCADE_STEP = 36

@@ -21,5 +21,3 @@ require("hyprland.window.dolphin")
 require("hyprland.window.ark")
 require("hyprland.tweaks")
 require("hyprland.window-binds")
-
-require("noctalia").apply_theme()

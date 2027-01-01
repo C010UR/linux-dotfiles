@@ -25,7 +25,7 @@ function M.ws_goto(n)
 end
 
 function M.ws_goto_group(n)
-  local id = (n - 1) * 10 + (active_ws_id() % 10)
+  local id = (n - 1) * 10 + ((active_ws_id() - 1) % 10) + 1
   hl.dispatch(hl.dsp.focus({ workspace = id }))
 end
 
@@ -35,7 +35,7 @@ function M.ws_move(n)
 end
 
 function M.ws_move_group(n)
-  local id = (n - 1) * 10 + (active_ws_id() % 10)
+  local id = (n - 1) * 10 + ((active_ws_id() - 1) % 10) + 1
   hl.dispatch(hl.dsp.window.move({ workspace = id }))
 end
 

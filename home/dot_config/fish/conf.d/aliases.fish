@@ -19,9 +19,9 @@ if status is-interactive
     abbr gsh 'git show'
 
     abbr l ls
-    abbr ll 'ls -l'
+    abbr ll ls
     abbr la 'ls -a'
-    abbr lla 'ls -la'
+    abbr lla 'ls -a'
 
     abbr rm trash
 

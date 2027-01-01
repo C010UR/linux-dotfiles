@@ -20,7 +20,9 @@ end, {
   order = 200,
 })
 
-hl.cbind("SUPER + O", hl.dsp.exec_cmd(scripts .. "pop-window.sh"), {
+hl.cbind("SUPER + O", function()
+  tools.pop_window()
+end, {
   desc = "Pop window out (float, pin, centre)",
   category = "window",
   icon = "open_in_new",

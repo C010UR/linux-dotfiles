@@ -7,11 +7,6 @@
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
 
-[credential "https://code.richbrains.net"]
-    helper = store
-    cacheOptions = --timeout 300
-    credentialStore = plaintext
-
 [pull]
     rebase = true
 

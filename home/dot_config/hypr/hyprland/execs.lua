@@ -17,7 +17,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("mpris-proxy")
 
   v.apply_persisted_state()
-  hl.exec_cmd(v.get_config_path() .. "/scripts/watch-resume.sh")
 end)
 
 hl.on("config.reloaded", function()
